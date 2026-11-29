@@ -2,6 +2,19 @@
 
 All notable changes to Prism are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.5.0] - 2026-11-28
+
+- A new original App Icon and unified brand mark: one primary spine and four parallel refracted glass bars matching the
+  four tools' colors, with dedicated Light, Dark and Clear Glass appearances for macOS 26+.
+- *General* now shows Prism's colored brand tile at the top, and the menu bar fallback icon (shown when no tool has its
+  own icon) uses the matching Prism mark in place of the generic triangle.
+- Renamed the tools to an original set aligned with Prism: **Lumen** (formerly Lumos, now with a two-state light bulb
+  icon `lightbulb.max` that lights up while keeping the Mac awake), **Vitals**, **Portal** (formerly Portkey) and
+  **Recall** (formerly Pensieve).
+- Clean internal rename across modules, preference keys, Recall's storage folder
+  (`~/Library/Application Support/Prism/Recall`), and the lid helper (`io.github.zchan0.prism.LumenLid`). If you
+  installed an earlier lid helper, uninstall `io.github.zchan0.prism.LumosLid` and let Lumen install the new one.
+
 ## [0.4.0] - 2026-11-26
 
 - Prism updates itself. Once a day it asks GitHub for a newer version, downloads it, checks it, and installs it when
@@ -90,7 +103,8 @@ First version. It runs on macOS 14 or later, on Apple silicon and Intel.
   system's own.
 - English and Chinese.
 
-[Unreleased]: https://github.com/zchan0/Prism/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/zchan0/Prism/compare/v0.5.0...HEAD
+[0.5.0]: https://github.com/zchan0/Prism/releases/tag/v0.5.0
 [0.4.0]: https://github.com/zchan0/Prism/releases/tag/v0.4.0
 [0.3.0]: https://github.com/zchan0/Prism/releases/tag/v0.3.0
 [0.2.0]: https://github.com/zchan0/Prism/releases/tag/v0.2.0
