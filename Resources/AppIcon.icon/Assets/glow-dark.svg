@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <radialGradient id="topSheen" cx="0.45" cy="0.14" r="0.62">
+      <stop offset="0%" stop-color="#3E486B" stop-opacity="0.48"/>
+      <stop offset="100%" stop-color="#0D0F16" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="gA" cx="0.44" cy="0.60" r="0.30">
+      <stop offset="0%" stop-color="#FF9F0A" stop-opacity="0.36"/>
+      <stop offset="100%" stop-color="#FF9F0A" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="gG" cx="0.56" cy="0.66" r="0.28">
+      <stop offset="0%" stop-color="#34C759" stop-opacity="0.30"/>
+      <stop offset="100%" stop-color="#2E9E5B" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="gB" cx="0.67" cy="0.70" r="0.28">
+      <stop offset="0%" stop-color="#0A84FF" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#0A84FF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="gV" cx="0.78" cy="0.74" r="0.25">
+      <stop offset="0%" stop-color="#895AF6" stop-opacity="0.36"/>
+      <stop offset="100%" stop-color="#895AF6" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#topSheen)"/>
+  <rect width="1024" height="1024" fill="url(#gA)"/>
+  <rect width="1024" height="1024" fill="url(#gG)"/>
+  <rect width="1024" height="1024" fill="url(#gB)"/>
+  <rect width="1024" height="1024" fill="url(#gV)"/>
+</svg>

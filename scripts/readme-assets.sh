@@ -1,8 +1,8 @@
 #!/bin/zsh
 # Usage: scripts/readme-assets.sh
 # Regenerates docs/images from a packaged debug build: the icon, the menu bar icons, and in English and Chinese the
-# Prism window on Lumos's page and on Portkey's page, each tool's panel, and the Pensieve window, with Lumos counting
-# down, sample apps in Portkey and sample items in Pensieve.
+# Prism window on Lumen's page and on Portal's page, each tool's panel, and the Recall window, with Lumen counting
+# down, sample apps in Portal and sample items in Recall.
 set -euo pipefail
 
 cd "${0:A:h}/.."
@@ -25,13 +25,13 @@ PRISM_STATUS_CAPTURE=$out/status.png $bin
 capture() {
   local dir=$work/$1
   mkdir -p $dir
-  PRISM_APPEARANCE=light PRISM_START_LUMOS=1 PRISM_CAPTURE=$dir $bin -AppleLanguages "($1)"
-  cp $dir/window-lumos.png $out/window$2.png
-  cp $dir/window-portkey.png $out/window-portkey$2.png
-  for tool in lumos vitals portkey pensieve; do
+  PRISM_APPEARANCE=light PRISM_START_LUMEN=1 PRISM_CAPTURE=$dir $bin -AppleLanguages "($1)"
+  cp $dir/window-lumen.png $out/window$2.png
+  cp $dir/window-portal.png $out/window-portal$2.png
+  for tool in lumen vitals portal recall; do
     cp $dir/popover-$tool.png $out/popover-$tool$2.png
   done
-  cp $dir/pensieve-window.png $out/pensieve$2.png
+  cp $dir/recall-window.png $out/recall$2.png
 }
 capture en ""
 capture zh-Hans -zh

@@ -94,7 +94,7 @@ struct UpdateInstaller: UpdateInstalling {
         let process = Process()
         process.executableURL = URL(fileURLWithPath: "/bin/sh")
         process.arguments = ["-c", command.script, "sh"] + command.arguments
-        // open passes its environment to the app it opens, and Prism passes its own to every app Portkey opens, so
+        // open passes its environment to the app it opens, and Prism passes its own to every app Portal opens, so
         // the new Prism starts with only what a login gives, like scripts/install.sh does.
         let inherited = ProcessInfo.processInfo.environment
         var environment = ["PATH": "/usr/bin:/bin:/usr/sbin:/sbin"]

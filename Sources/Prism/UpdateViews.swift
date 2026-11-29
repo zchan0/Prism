@@ -291,8 +291,8 @@ private extension UpdateStatusContent.Tone {
     var tint: ToolTint {
         switch self {
         case .green: Palette.vitals
-        case .blue: Palette.portkey
-        case .amber: Palette.lumos
+        case .blue: Palette.portal
+        case .amber: Palette.lumen
         case .neutral: Palette.neutral
         }
     }

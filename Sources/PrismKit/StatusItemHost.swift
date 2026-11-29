@@ -81,11 +81,7 @@ public final class StatusItemHost: NSObject {
             if let button = item.button {
                 button.target = self
                 button.action = #selector(fallbackClicked(_:))
-                button.image = MenuBarGlyph.image(
-                    symbol: "triangle",
-                    text: nil,
-                    accessibilityDescription: Strings.appName
-                )
+                button.image = PrismMark.menuBarImage(accessibilityDescription: Strings.appName)
                 button.imagePosition = .imageOnly
                 button.toolTip = Strings.appName
             }

@@ -2,7 +2,7 @@ import SwiftUI
 
 /// Every text style in the panels and the Prism window.
 public enum PanelFont {
-    /// The one big state on a card, such as Lumos's time left.
+    /// The one big state on a card, such as Lumen's time left.
     public static let hero = Font.system(size: 17, weight: .semibold)
     /// Names and values.
     public static let name = Font.system(size: 13, weight: .semibold)
@@ -72,7 +72,7 @@ public struct PanelCard<Content: View>: View {
     }
 }
 
-/// A card's colors while it stands out, such as Lumos's card while it keeps the Mac awake.
+/// A card's colors while it stands out, such as Lumen's card while it keeps the Mac awake.
 public struct CardTint: Sendable {
     public let fill: NSColor
     public let border: NSColor
@@ -82,7 +82,7 @@ public struct CardTint: Sendable {
         self.border = border
     }
 
-    public static let lumos = CardTint(fill: Palette.lumosWash, border: Palette.lumosLine)
+    public static let lumen = CardTint(fill: Palette.lumenWash, border: Palette.lumenLine)
 }
 
 /// The title above a card.
@@ -351,7 +351,7 @@ public struct PanelWideButton: View {
     }
 }
 
-/// One of a few side-by-side choices that each turn something on or off, such as Lumos's Screen and Lid closed: a
+/// One of a few side-by-side choices that each turn something on or off, such as Lumen's Screen and Lid closed: a
 /// round symbol that fills with the accent color while on, a title, and what the choice does now.
 public struct PanelOption: View {
     private let title: String

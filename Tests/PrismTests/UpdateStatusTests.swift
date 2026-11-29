@@ -128,9 +128,9 @@ struct UpdateStatusTests {
     }
 
     @Test func readyWhileAToolIsBusy() {
-        let card = content(.ready(release)) { $0.blockingTools = ["Lumos"] }
+        let card = content(.ready(release)) { $0.blockingTools = ["Lumen"] }
         #expect(card.title == "Prism 0.3.1 is ready")
-        #expect(card.note == "Installs when Lumos finishes ·")
+        #expect(card.note == "Installs when Lumen finishes ·")
         #expect(card.button == Button("Install and Relaunch", isProminent: true, action: .installNow))
         #expect(card.button?.isEnabled == true)
     }
@@ -143,7 +143,7 @@ struct UpdateStatusTests {
 
         let busy = content(.ready(release)) {
             $0.installsAutomatically = false
-            $0.blockingTools = ["Lumos"]
+            $0.blockingTools = ["Lumen"]
         }
         #expect(busy.note == "Downloaded and ready to install ·")
         #expect(busy.button?.isEnabled == true)
@@ -156,7 +156,7 @@ struct UpdateStatusTests {
         #expect(card.title == "Installing Prism 0.3.1…")
         #expect(card.note == "Prism will reopen")
         #expect(card.button == nil)
-        #expect(content(.installing(release)) { $0.blockingTools = ["Lumos"] }.note == "Prism will reopen. Lumos keeps running.")
+        #expect(content(.installing(release)) { $0.blockingTools = ["Lumen"] }.note == "Prism will reopen. Lumen keeps running.")
     }
 
     // MARK: Failures
@@ -224,7 +224,7 @@ struct UpdateStatusTests {
 
     @Test func whatsNewHasOneItemPerDashLine() {
         let notes = """
-        - Pensieve, a new tool.
+        - Recall, a new tool.
           It keeps what you copied.
         - *Appearance* on *General*.
 
@@ -232,7 +232,7 @@ struct UpdateStatusTests {
         """
         let items = WhatsNew(version: current, notes: notes, pageURL: nil).items
         #expect(items == [
-            "Pensieve, a new tool. It keeps what you copied.",
+            "Recall, a new tool. It keeps what you copied.",
             "*Appearance* on *General*.",
             "A [link](https://example.com).",
         ])

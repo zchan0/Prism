@@ -290,8 +290,8 @@ private struct SidebarRow: View {
 }
 
 /// The top of a page: the large tile, the name with a sentence under it, and a control on the right.
-private struct PageHeader<Trailing: View>: View {
-    let tile: ToolTile
+private struct PageHeader<Tile: View, Trailing: View>: View {
+    let tile: Tile
     let title: String
     let subtitle: String
     @ViewBuilder let trailing: Trailing
@@ -378,7 +378,7 @@ private struct GeneralPage: View {
     var body: some View {
         VStack(alignment: .leading, spacing: Metrics.pageSpacing) {
             PageHeader(
-                tile: ToolTile(symbol: "triangle", tint: Palette.neutral, size: .large),
+                tile: PrismMark.Tile(size: .large),
                 title: Strings.appName,
                 subtitle: Strings.tagline
             ) {

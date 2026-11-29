@@ -27,10 +27,15 @@ rm -rf $app
 mkdir -p $app/Contents/MacOS $app/Contents/Resources
 if [[ $configuration == release ]]; then
   # One build per architecture: swift build only makes a universal binary through the Xcode build system.
+  # Copy each slice out immediately because Swift Build writes both architectures to the same Products/Release path.
+  slice_dir=$(mktemp -d)
+  trap 'rm -rf $slice_dir' EXIT
   slices=()
   for arch in arm64 x86_64; do
     swift build -c release --arch $arch
-    slices+=($(swift build -c release --arch $arch --show-bin-path)/Prism)
+    slice=$slice_dir/Prism-$arch
+    cp $(swift build -c release --arch $arch --show-bin-path)/Prism $slice
+    slices+=($slice)
   done
   lipo -create $slices -output $app/Contents/MacOS/Prism
 else

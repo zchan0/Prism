@@ -10,18 +10,18 @@ let package = Package(
 
         // One module per tool. A tool only exposes the type that conforms to `Tool`; the rest stays internal to it,
         // so two tools cannot reach into each other by accident.
-        .target(name: "LumosTool", dependencies: ["PrismKit"]),
+        .target(name: "LumenTool", dependencies: ["PrismKit"]),
         .target(name: "VitalsTool", dependencies: ["PrismKit"]),
-        .target(name: "PortkeyTool", dependencies: ["PrismKit"]),
-        .target(name: "PensieveTool", dependencies: ["PrismKit"]),
+        .target(name: "PortalTool", dependencies: ["PrismKit"]),
+        .target(name: "RecallTool", dependencies: ["PrismKit"]),
 
         .executableTarget(
             name: "Prism",
-            dependencies: ["PrismKit", "LumosTool", "VitalsTool", "PortkeyTool", "PensieveTool"]
+            dependencies: ["PrismKit", "LumenTool", "VitalsTool", "PortalTool", "RecallTool"]
         ),
         .testTarget(
             name: "PrismTests",
-            dependencies: ["Prism", "PrismKit", "LumosTool", "VitalsTool", "PortkeyTool", "PensieveTool"]
+            dependencies: ["Prism", "PrismKit", "LumenTool", "VitalsTool", "PortalTool", "RecallTool"]
         ),
     ]
 )

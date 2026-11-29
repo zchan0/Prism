@@ -7,13 +7,13 @@ import Testing
 struct ToolSettingsTests {
     @Test func twoToolsWithTheSameKeyNameDoNotCollide() {
         let defaults = MemoryDefaults()
-        let lumos = ToolSettings(tool: ToolID("lumos"), defaults: defaults)
+        let lumen = ToolSettings(tool: ToolID("lumen"), defaults: defaults)
         let disk = ToolSettings(tool: ToolID("disk"), defaults: defaults)
 
-        lumos.setPlainInt(30, for: "threshold")
+        lumen.setPlainInt(30, for: "threshold")
         disk.setPlainInt(90, for: "threshold")
 
-        #expect(lumos.plainInt("threshold", default: 0) == 30)
+        #expect(lumen.plainInt("threshold", default: 0) == 30)
         #expect(disk.plainInt("threshold", default: 0) == 90)
     }
 
@@ -25,12 +25,12 @@ struct ToolSettingsTests {
 
     @Test func aToolOnlySeesItsOwnKeys() {
         let defaults = MemoryDefaults()
-        let lumos = ToolSettings(tool: ToolID("lumos"), defaults: defaults)
+        let lumen = ToolSettings(tool: ToolID("lumen"), defaults: defaults)
         let disk = ToolSettings(tool: ToolID("disk"), defaults: defaults)
-        lumos.set(true, for: "showsTimeInMenuBar")
+        lumen.set(true, for: "showsTimeInMenuBar")
         disk.set(true, for: "showsFreeSpace")
 
-        #expect(lumos.allKeys == ["showsTimeInMenuBar"])
+        #expect(lumen.allKeys == ["showsTimeInMenuBar"])
         #expect(disk.allKeys == ["showsFreeSpace"])
     }
 }

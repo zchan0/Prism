@@ -17,7 +17,7 @@ public protocol Tool: AnyObject {
     /// What the tool does, in one sentence, under its name at the top of its page.
     var tagline: String { get }
     var symbolName: String { get }
-    /// Draws only the symbol's primary layer, such as Lumos's wand without its stars while the Mac may sleep.
+    /// Draws only the symbol's primary layer, such as Lumen's bulb without its rays while the Mac may sleep.
     var symbolPrimaryLayerOnly: Bool { get }
     /// The color of the tool's tile, while the tool is on.
     var tint: ToolTint { get }
@@ -66,7 +66,7 @@ public extension Tool {
     func settingsView() -> AnyView? { nil }
     func menuBarSettings() -> MenuBarSettings? { nil }
 
-    /// Opens the tool's page in the Prism window, from a window of the tool's own such as Pensieve's history.
+    /// Opens the tool's page in the Prism window, from a window of the tool's own such as Recall's history.
     func openPageInPrismWindow() {
         ToolPageRoute.open(type(of: self).id)
     }
@@ -77,7 +77,7 @@ public extension Tool {
 public struct RelaunchHold: Sendable, Equatable {
     public var keepsSystemAwake: Bool
     public var keepsDisplayAwake: Bool
-    /// Files to keep open, such as Lumos's lid flag, whose helper treats a flag nobody holds as a session that ended.
+    /// Files to keep open, such as Lumen's lid flag, whose helper treats a flag nobody holds as a session that ended.
     public var heldFiles: [String]
 
     public init(keepsSystemAwake: Bool = false, keepsDisplayAwake: Bool = false, heldFiles: [String] = []) {

@@ -47,9 +47,9 @@ enum DebugCapture {
     /// Every menu bar icon state, one 94x26 point cell each, on a light, a dark and a tinted menu bar, at 4x.
     static func statusIcons(to path: String) -> Bool {
         let icons: [NSImage] = [
-            MenuBarGlyph.image(symbol: "wand.and.stars", primaryLayerOnly: true, text: nil, accessibilityDescription: ""),
-            MenuBarGlyph.image(symbol: "wand.and.stars", text: nil, accessibilityDescription: ""),
-            MenuBarGlyph.image(symbol: "wand.and.stars", text: "25m", accessibilityDescription: ""),
+            MenuBarGlyph.image(symbol: "lightbulb.max", primaryLayerOnly: true, text: nil, accessibilityDescription: ""),
+            MenuBarGlyph.image(symbol: "lightbulb.max", text: nil, accessibilityDescription: ""),
+            MenuBarGlyph.image(symbol: "lightbulb.max", text: "25m", accessibilityDescription: ""),
             MenuBarGlyph.image(symbol: "cpu", text: CPUReading(user: 0.18, system: 0.05).reading.menuBarText, accessibilityDescription: ""),
             MenuBarGlyph.image(symbol: Reading(kind: .memory, value: "", detail: "", fraction: 0).symbolName, text: "9.8 GB", accessibilityDescription: ""),
             MenuBarGlyph.image(symbol: Reading(kind: .disk, value: "", detail: "", fraction: 0).symbolName, text: "119 GB", accessibilityDescription: ""),

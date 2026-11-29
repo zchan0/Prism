@@ -1,19 +1,20 @@
 import AppKit
 import PrismKit
 import Testing
-@testable import LumosTool
+@testable import LumenTool
 @testable import VitalsTool
 
 @MainActor
 struct MenuBarGlyphTests {
     @Test func theImageIsATemplateSoTheMenuBarTintsIt() {
-        #expect(MenuBarGlyph.image(symbol: "wand.and.stars", text: nil, accessibilityDescription: "x").isTemplate)
+        #expect(MenuBarGlyph.image(symbol: "lightbulb.max", text: nil, accessibilityDescription: "x").isTemplate)
+        #expect(PrismMark.menuBarImage(accessibilityDescription: "Prism").isTemplate)
     }
 
-    @Test func theBareWandDrawsFarLessThanTheWandWithStars() {
-        let bare = MenuBarGlyph.image(symbol: "wand.and.stars", primaryLayerOnly: true, text: nil, accessibilityDescription: "x")
-        let lit = MenuBarGlyph.image(symbol: "wand.and.stars", text: nil, accessibilityDescription: "x")
-        #expect(Self.coverage(bare) < Self.coverage(lit) * 0.75)
+    @Test func theUnlitBulbDrawsLessThanTheLitBulb() {
+        let bare = MenuBarGlyph.image(symbol: "lightbulb.max", primaryLayerOnly: true, text: nil, accessibilityDescription: "x")
+        let lit = MenuBarGlyph.image(symbol: "lightbulb.max", text: nil, accessibilityDescription: "x")
+        #expect(Self.coverage(bare) < Self.coverage(lit) * 0.85)
         #expect(bare.size == lit.size)
     }
 
@@ -31,7 +32,7 @@ struct MenuBarGlyphTests {
 
     @Test func theWidthIsWholePointsSoNeighboursDoNotShift() {
         for text in [nil, "25m", "119 GB", "9.8 GB", "62%"] {
-            let width = MenuBarGlyph.image(symbol: "wand.and.stars", text: text, accessibilityDescription: "x").size.width
+            let width = MenuBarGlyph.image(symbol: "lightbulb.max", text: text, accessibilityDescription: "x").size.width
             #expect(width == width.rounded())
         }
     }
@@ -50,10 +51,10 @@ struct MenuBarGlyphTests {
 
     @Test func theCacheHandsBackTheSameImageUntilSomethingChanges() {
         let cache = MenuBarGlyph.Cache()
-        let first = cache.image(symbol: "wand.and.stars", primaryLayerOnly: true, text: nil, accessibilityDescription: "x")
-        #expect(cache.image(symbol: "wand.and.stars", primaryLayerOnly: true, text: nil, accessibilityDescription: "x") === first)
-        #expect(cache.image(symbol: "wand.and.stars", text: nil, accessibilityDescription: "x") !== first)
-        #expect(cache.image(symbol: "wand.and.stars", text: "25m", accessibilityDescription: "x") !== first)
+        let first = cache.image(symbol: "lightbulb.max", primaryLayerOnly: true, text: nil, accessibilityDescription: "x")
+        #expect(cache.image(symbol: "lightbulb.max", primaryLayerOnly: true, text: nil, accessibilityDescription: "x") === first)
+        #expect(cache.image(symbol: "lightbulb.max", text: nil, accessibilityDescription: "x") !== first)
+        #expect(cache.image(symbol: "lightbulb.max", text: "25m", accessibilityDescription: "x") !== first)
     }
 
     @Test func aSmallerPointSizeDrawsASmallerDoor() {
@@ -114,7 +115,7 @@ struct MenuBarStateTests {
         #expect(!MenuBarState(mode: .forever, showsTime: true).accessibilityText.isEmpty)
     }
 
-    @Test func theWandIsLitOnlyWhileAwake() {
+    @Test func theBulbIsLitOnlyWhileAwake() {
         #expect(!MenuBarState(mode: .asleep, showsTime: true).isLit)
         #expect(MenuBarState(mode: .forever, showsTime: true).isLit)
         #expect(MenuBarState(mode: .counting(remaining: 60), showsTime: true).isLit)
@@ -133,7 +134,7 @@ struct BatterySymbolTests {
     }
 
     @Test func everySymbolExists() {
-        for name in ["wand.and.stars", "triangle"]
+        for name in ["lightbulb.max", "door.left.hand.open", "list.clipboard"]
             + Reading.Kind.allCases.map(\.symbolName)
             + [100, 75, 50, 25, 0].map({ Reading.batterySymbol(percent: $0) }) {
             #expect(NSImage(systemSymbolName: name, accessibilityDescription: nil) != nil, "\(name)")

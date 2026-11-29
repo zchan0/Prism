@@ -1,6 +1,6 @@
 import Foundation
 import Testing
-@testable import LumosTool
+@testable import LumenTool
 import PrismKit
 
 @MainActor

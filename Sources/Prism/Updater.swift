@@ -488,7 +488,7 @@ extension Updater {
         case "downloading": phase = .downloading(release, received: release.archiveSize * 39 / 100)
         case "ready": phase = .ready(release)
         case "readyBlocked":
-            preview.blockingTools = ["Lumos"]
+            preview.blockingTools = ["Lumen"]
             phase = .ready(release)
         case "readyManual":
             installsAutomatically = false

@@ -232,7 +232,7 @@ public struct PanelPopUp<Value: Hashable>: View {
 }
 
 /// The chosen option and a down arrow in a capsule, which opens a menu of the options under it, such as the filter in
-/// Pensieve's history.
+/// Recall's history.
 ///
 /// The menu is an `NSMenu` popped up under the capsule, the way the menu of a tool's icon is, so it opens and picks
 /// in a panel whose app is not active.

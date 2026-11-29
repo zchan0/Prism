@@ -2,7 +2,7 @@ import AppKit
 import Carbon.HIToolbox
 import Observation
 
-/// Records a shortcut for one slot at a time in a window, such as one app's shortcut on Portkey's page in the Prism
+/// Records a shortcut for one slot at a time in a window, such as one app's shortcut on Portal's page in the Prism
 /// window.
 ///
 /// The keys come from a local event monitor rather than a focused view: a combination with ⌘ goes to the key

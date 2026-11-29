@@ -1871,7 +1871,7 @@
         }
       }
     },
-    "pensieve.clearAfter.never" : {
+    "recall.clearAfter.never" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
@@ -1888,7 +1888,7 @@
         }
       }
     },
-    "pensieve.keep.items" : {
+    "recall.keep.items" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {

@@ -63,9 +63,9 @@ struct ShellSettingsTests {
 
     @Test func anyShellOrToolSettingMeansPrismHasRunBefore() {
         // A version before the launch flag saved settings like these; somebody updating from it is not new.
-        for key in ["shell.enabledTools", "tools.lumos.keepsAwakeWithLidClosed"] {
+        for key in ["shell.enabledTools", "tools.lumen.keepsAwakeWithLidClosed"] {
             let defaults = MemoryDefaults()
-            defaults.set(["lumos"], forKey: key)
+            defaults.set(["lumen"], forKey: key)
             #expect(!ShellSettings(registrations: registrations(), defaults: defaults).isFirstLaunch, "\(key)")
         }
         let defaults = MemoryDefaults()

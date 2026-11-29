@@ -4,15 +4,15 @@ import Testing
 
 @MainActor
 struct WindowPageTests {
-    private let lumos = ToolID("lumos")
+    private let lumen = ToolID("lumen")
     private let vitals = ToolID("vitals")
 
     private func model() -> PrismWindowModel {
-        PrismWindowModel(toolIDs: [lumos, vitals])
+        PrismWindowModel(toolIDs: [lumen, vitals])
     }
 
     @Test func theWindowStartsOnTheFirstTool() {
-        #expect(model().page == .tool(lumos))
+        #expect(model().page == .tool(lumen))
         #expect(PrismWindowModel(toolIDs: []).page == .general)
     }
 
@@ -36,7 +36,7 @@ struct WindowPageTests {
         let window = model()
         window.open(on: .tool(ToolID("gone")))
         #expect(window.page == .general)
-        window.go(to: .tool(lumos))
+        window.go(to: .tool(lumen))
         window.go(to: .tool(ToolID("gone")))
         #expect(window.page == .general)
     }

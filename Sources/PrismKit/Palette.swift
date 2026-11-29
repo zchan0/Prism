@@ -33,13 +33,13 @@ public enum Palette {
         return accent.blended(withFraction: dark ? 0.4 : 0.18, of: dark ? .white : .black) ?? accent
     }
 
-    /// Lumos's card while it keeps the Mac awake.
-    public static let lumosWash = dynamic(light: rgb(0xFF9F0A, alpha: 0.13), dark: rgb(0xFFB340, alpha: 0.13))
-    public static let lumosLine = dynamic(light: rgb(0xD67800, alpha: 0.34), dark: rgb(0xFFB340, alpha: 0.40))
+    /// Lumen's card while it keeps the Mac awake.
+    public static let lumenWash = dynamic(light: rgb(0xFF9F0A, alpha: 0.13), dark: rgb(0xFFB340, alpha: 0.13))
+    public static let lumenLine = dynamic(light: rgb(0xD67800, alpha: 0.34), dark: rgb(0xFFB340, alpha: 0.40))
     /// Vitals' reading bars.
     public static let meter = dynamic(light: rgb(0x2E9E5B), dark: rgb(0x4CD07D))
 
-    public static let lumos = ToolTint(
+    public static let lumen = ToolTint(
         glyph: dynamic(light: rgb(0xB86200), dark: rgb(0xFFB340)),
         fill: dynamic(light: rgb(0xFF9F0A, alpha: 0.20), dark: rgb(0xFFB340, alpha: 0.18))
     )
@@ -47,11 +47,11 @@ public enum Palette {
         glyph: dynamic(light: rgb(0x1F7F47), dark: rgb(0x4CD07D)),
         fill: dynamic(light: rgb(0x2E9E5B, alpha: 0.17), dark: rgb(0x4CD07D, alpha: 0.16))
     )
-    public static let portkey = ToolTint(
+    public static let portal = ToolTint(
         glyph: dynamic(light: rgb(0x0A66D8), dark: rgb(0x5AA9FF)),
         fill: dynamic(light: rgb(0x0A84FF, alpha: 0.15), dark: rgb(0x0A84FF, alpha: 0.22))
     )
-    public static let pensieve = ToolTint(
+    public static let recall = ToolTint(
         glyph: dynamic(light: rgb(0x7446CF), dark: rgb(0xB79CFF)),
         fill: dynamic(light: rgb(0x895AF6, alpha: 0.16), dark: rgb(0x895AF6, alpha: 0.24))
     )

@@ -1,6 +1,6 @@
 import Foundation
 import Testing
-@testable import LumosTool
+@testable import LumenTool
 import PrismKit
 
 @MainActor
@@ -12,7 +12,7 @@ struct TimeTextTests {
     }
 
     @Test func remainingReadsLikeProse() {
-        #expect(TimeText.remaining(59) == LumosStrings.lessThanAMinute)
+        #expect(TimeText.remaining(59) == LumenStrings.lessThanAMinute)
         #expect(TimeText.remaining(41 * 60) == "41 min")
         #expect(TimeText.remaining(3600 + 2 * 60) == "1 hr 2 min")
         #expect(TimeText.remaining(2 * 3600) == "2 hr")

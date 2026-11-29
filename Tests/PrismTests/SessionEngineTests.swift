@@ -1,7 +1,7 @@
 import Foundation
 import Observation
 import Testing
-@testable import LumosTool
+@testable import LumenTool
 import PrismKit
 
 struct BatteryPolicyTests {

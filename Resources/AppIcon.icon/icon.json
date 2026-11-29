@@ -1,43 +1,127 @@
 {
-  "fill": {
-    "linear-gradient": [
-      "srgb:0.13725,0.14902,0.29020,1.00000",
-      "srgb:0.05490,0.06275,0.14118,1.00000"
-    ]
-  },
+  "fill-specializations": [
+    {
+      "value": {
+        "linear-gradient": [
+          "srgb:0.95686,0.96471,0.98039,1.00000",
+          "srgb:0.85882,0.87843,0.92157,1.00000"
+        ]
+      }
+    },
+    {
+      "appearance": "dark",
+      "value": {
+        "linear-gradient": [
+          "srgb:0.12941,0.14118,0.18431,1.00000",
+          "srgb:0.05490,0.06275,0.09412,1.00000"
+        ]
+      }
+    }
+  ],
   "groups": [
     {
+      "specular": true,
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.3
+      },
       "layers": [
         {
-          "image-name": "prism.svg",
-          "name": "prism"
+          "image-name": "spine-light.svg",
+          "name": "spine-light",
+          "glass": true,
+          "hidden-specializations": [
+            {
+              "value": false
+            },
+            {
+              "appearance": "dark",
+              "value": true
+            },
+            {
+              "appearance": "tinted",
+              "value": true
+            }
+          ]
+        },
+        {
+          "image-name": "spine-dark.svg",
+          "name": "spine-dark",
+          "glass": true,
+          "hidden-specializations": [
+            {
+              "value": true
+            },
+            {
+              "appearance": "dark",
+              "value": false
+            },
+            {
+              "appearance": "tinted",
+              "value": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "specular": true,
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.28
+      },
+      "layers": [
+        {
+          "image-name": "lumen.svg",
+          "name": "lumen",
+          "glass": true
+        },
+        {
+          "image-name": "vitals.svg",
+          "name": "vitals",
+          "glass": true
+        },
+        {
+          "image-name": "portal.svg",
+          "name": "portal",
+          "glass": true
+        },
+        {
+          "image-name": "recall.svg",
+          "name": "recall",
+          "glass": true
         }
       ]
     },
     {
       "layers": [
         {
-          "image-name": "inside.svg",
-          "name": "inside",
-          "glass": false
-        }
-      ]
-    },
-    {
-      "layers": [
+          "image-name": "glow-light.svg",
+          "name": "glow-light",
+          "glass": false,
+          "hidden-specializations": [
+            {
+              "value": false
+            },
+            {
+              "appearance": "dark",
+              "value": true
+            }
+          ]
+        },
         {
-          "image-name": "spectrum.svg",
-          "name": "spectrum",
-          "glass": false
-        }
-      ]
-    },
-    {
-      "layers": [
-        {
-          "image-name": "beam.svg",
-          "name": "beam",
-          "glass": false
+          "image-name": "glow-dark.svg",
+          "name": "glow-dark",
+          "glass": false,
+          "hidden-specializations": [
+            {
+              "value": true
+            },
+            {
+              "appearance": "dark",
+              "value": false
+            }
+          ]
         }
       ]
     }

@@ -36,7 +36,7 @@ struct UpdaterTests {
         #expect(release.sha256 == "ff95cafa69301840b81c33fae364865ee24a2b7ea9aa6e75c0c9c3476dc0c9b1")
         #expect(release.archiveSize == 3_604_467)
         #expect(release.pageURL.absoluteString == "https://github.com/zchan0/Prism/releases/tag/v0.3.0")
-        #expect(release.notes.hasPrefix("- Pensieve, a new tool"))
+        #expect(release.notes.hasPrefix("- Recall, a new tool"))
         #expect(release.notes.hasSuffix("the history cleared."))
         #expect(!release.notes.contains("## Install"))
     }
@@ -214,12 +214,12 @@ struct UpdaterTests {
             let installedAt = setup.clock.now.addingTimeInterval(-hours * 60 * 60)
             setup.defaults.set("0.3.0", forKey: "shell.update.installedVersion")
             setup.defaults.set(installedAt, forKey: "shell.update.installedAt")
-            setup.defaults.set("- Pensieve.", forKey: "shell.update.installedNotes")
+            setup.defaults.set("- Recall.", forKey: "shell.update.installedNotes")
             setup.defaults.set(newer.pageURL.absoluteString, forKey: "shell.update.installedPage")
             let recent = setup.updater().recentUpdate
             #expect((recent != nil) == isRecent, "\(hours) hours")
             if isRecent {
-                #expect(recent == Updater.RecentUpdate(version: current, date: installedAt, notes: "- Pensieve.", pageURL: newer.pageURL))
+                #expect(recent == Updater.RecentUpdate(version: current, date: installedAt, notes: "- Recall.", pageURL: newer.pageURL))
             }
         }
     }
@@ -382,8 +382,8 @@ struct UpdaterTests {
     @Test func theToolsThatBlockARelaunchComeFromTheApp() {
         let updater = Setup(feed: .success(newer), current: current).updater()
         #expect(updater.toolsBlockingRelaunch.isEmpty)
-        updater.blockingTools = { ["Lumos"] }
-        #expect(updater.toolsBlockingRelaunch == ["Lumos"])
+        updater.blockingTools = { ["Lumen"] }
+        #expect(updater.toolsBlockingRelaunch == ["Lumen"])
     }
 
     // MARK: Fixture
@@ -416,7 +416,7 @@ struct UpdaterTests {
               "browser_download_url": "https://github.com/zchan0/Prism/releases/download/v0.3.0/Prism-0.3.0.zip.sha256"
             }
           ],
-          "body": "- Pensieve, a new tool: a history of the last 200 things you copied, whether text, pictures, files or colors. ⇧⌘V opens it in the middle of the screen, and the app you were in stays in front. Return puts an item back on the clipboard with all its formats, for you to paste.\n- Pensieve searches text, file names and colors, and leaves out what apps mark as private, such as passwords. It saves the history in ~/Library/Application Support/Prism/Pensieve, a folder only you can open, without encryption. Recording can be paused, and the history cleared.\n\n## Install\n\n1. Download `Prism-0.3.0.zip` below, unzip it, and drag `Prism.app` into Applications.\n2. Open the app. macOS says it cannot verify the developer, because Prism is not notarized by Apple: click Done.\n3. Open System Settings → Privacy & Security. Near the bottom, find Prism, click Open Anyway, and confirm.\n\nInstead of steps 2 and 3, you can run `xattr -dr com.apple.quarantine /Applications/Prism.app` once.\n\nPrism needs macOS 14 or later, on Apple silicon or Intel. SHA-256 of `Prism-0.3.0.zip`: `ff95cafa69301840b81c33fae364865ee24a2b7ea9aa6e75c0c9c3476dc0c9b1`\n"
+          "body": "- Recall, a new tool: a history of the last 200 things you copied, whether text, pictures, files or colors. ⇧⌘V opens it in the middle of the screen, and the app you were in stays in front. Return puts an item back on the clipboard with all its formats, for you to paste.\n- Recall searches text, file names and colors, and leaves out what apps mark as private, such as passwords. It saves the history in ~/Library/Application Support/Prism/Recall, a folder only you can open, without encryption. Recording can be paused, and the history cleared.\n\n## Install\n\n1. Download `Prism-0.3.0.zip` below, unzip it, and drag `Prism.app` into Applications.\n2. Open the app. macOS says it cannot verify the developer, because Prism is not notarized by Apple: click Done.\n3. Open System Settings → Privacy & Security. Near the bottom, find Prism, click Open Anyway, and confirm.\n\nInstead of steps 2 and 3, you can run `xattr -dr com.apple.quarantine /Applications/Prism.app` once.\n\nPrism needs macOS 14 or later, on Apple silicon or Intel. SHA-256 of `Prism-0.3.0.zip`: `ff95cafa69301840b81c33fae364865ee24a2b7ea9aa6e75c0c9c3476dc0c9b1`\n"
         }
         """#.utf8)
     }

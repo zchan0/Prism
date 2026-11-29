@@ -14,22 +14,22 @@ English · [简体中文](README.zh-CN.md)
 
 <br>
 
-<img src="docs/images/window.png" width="640" alt="The Prism window: on the left, a list of Lumos, Vitals, Portkey and Pensieve, each with its colored icon and what it is doing now, and General at the bottom; on the right, Lumos's page with its switch, its card with 29 minutes left and the four lengths, the Screen and Lid closed buttons, a Sessions card and a Menu Bar card">
+<img src="docs/images/window.png" width="640" alt="The Prism window: on the left, a list of Lumen, Vitals, Portal and Recall, each with its colored icon and what it is doing now, and General at the bottom; on the right, Lumen's page with its switch, its card with 29 minutes left and the four lengths, the Screen and Lid closed buttons, a Sessions card and a Menu Bar card">
 
 </div>
 
-Prism holds a few small tools. You can turn each tool on or off, and give each one its own menu bar icon or keep it only in the Prism window. Today there are four tools: **Lumos** keeps the Mac awake, **Vitals** shows how it is doing, **Portkey** gives each of your apps a shortcut, and **Pensieve** keeps what you copy. Portkey's name comes from the portkeys of Harry Potter, objects that take you somewhere else at a touch: press an app's shortcut, and you are in that app. Pensieve's comes from the stone basin in the same books that keeps memories to look at again.
+Prism holds a few small, focused tools. You can turn each tool on or off, and give each one its own menu bar icon or keep it only in the Prism window. Today there are four tools: **Lumen** keeps the Mac awake, **Vitals** shows how it is doing, **Portal** gives each of your apps a shortcut, and **Recall** keeps what you copy.
 
 ## Tools
 
 <p align="center">
-  <img src="docs/images/popover-lumos.png" width="320" alt="Lumos's panel: an amber card that says 29 min left and Keeping this Mac awake, with its switch on and 30m picked of ∞, 30m, 1h and 2h, then the Screen and Lid closed buttons, and at the bottom the name Lumos and a gear">
+  <img src="docs/images/popover-lumen.png" width="320" alt="Lumen's panel: an amber card that says 29 min left and Keeping this Mac awake, with its switch on and 30m picked of ∞, 30m, 1h and 2h, then the Screen and Lid closed buttons, and at the bottom the name Lumen and a gear">
   <img src="docs/images/popover-vitals.png" width="320" alt="Vitals' panel: CPU, memory, disk and battery, each with a green bar, the battery's maximum capacity and cycle count, and at the bottom the name Vitals and a gear">
 </p>
 
-### Lumos
+### Lumen
 
-**One click, no sleep.** Turn on the switch on Lumos's card to keep the Mac awake for the default length, which is until you stop it. Or pick ∞, 30m, 1h or 2h under it: a length starts a session at once, or restarts the one that is running, so it is always one click. The card turns amber and counts down while the Mac is kept awake. A kernel power assertion holds the Mac awake. The assertion goes away on its own if the app crashes, so nothing can leave the Mac stuck awake.
+**One click, no sleep.** Turn on the switch on Lumen's card to keep the Mac awake for the default length, which is until you stop it. Or pick ∞, 30m, 1h or 2h under it: a length starts a session at once, or restarts the one that is running, so it is always one click. The card turns amber and counts down while the Mac is kept awake. A kernel power assertion holds the Mac awake. The assertion goes away on its own if the app crashes, so nothing can leave the Mac stuck awake.
 
 **Choose what stays on.** Click *Screen* to keep the screen on too, or to let it turn off while the Mac keeps working.
 
@@ -37,7 +37,7 @@ Prism holds a few small tools. You can turn each tool on or off, and give each o
 
 **Battery guard.** On battery, the session ends itself at the percentage you choose, 20% by default, and tells you why. While the Mac runs on battery, a card under the Screen and Lid closed buttons says so: "Stops at 20% battery". Errors, such as a lid change that did not take, show in the same card.
 
-**Notifications** when the time is up or the battery ends the session, and the time left in the menu bar if you want it. The default length, the battery level and the notifications are on Lumos's page in the Prism window.
+**Notifications** when the time is up or the battery ends the session, and the time left in the menu bar if you want it. The default length, the battery level and the notifications are on Lumen's page in the Prism window.
 
 ### Vitals
 
@@ -50,61 +50,61 @@ Prism holds a few small tools. You can turn each tool on or off, and give each o
 
 **An icon for each reading you pick.** Turn on the readings you want in the menu bar. Each one gets its own icon, so you can ⌘-drag each one to its own place. Disk is on by default, and at least one stays on. Choose whether the numbers sit next to the icons. Every reading refreshes every 20 seconds and whenever the panel opens.
 
-### Portkey
+### Portal
 
 <p align="center">
-  <img src="docs/images/window-portkey.png" width="640" alt="Portkey's page in the Prism window: its switch, then an Apps card with a row for each of four apps, Safari, Mail and Notes with their shortcuts as keycaps, ⌥⇧S, ⌥⇧M and ⌃⌘N, and Terminal with an Add Shortcut button, and Add App… at the end, then a Menu Bar card">
+  <img src="docs/images/window-portal.png" width="640" alt="Portal's page in the Prism window: its switch, then an Apps card with a row for each of four apps, Safari, Mail and Notes with their shortcuts as keycaps, ⌥⇧S, ⌥⇧M and ⌃⌘N, and Terminal with an Add Shortcut button, and Add App… at the end, then a Menu Bar card">
 </p>
 
-**One shortcut for each app.** Add the apps you use most, and record a shortcut for each one. Press it to bring the app to the front. If the app is not running, Portkey opens it. If the app is in front already, the same shortcut hides it.
+**One shortcut for each app.** Add the apps you use most, and record a shortcut for each one. Press it to bring the app to the front. If the app is not running, Portal opens it. If the app is in front already, the same shortcut hides it.
 
-**Record the keys you want.** On Portkey's page in the Prism window, click an app's shortcut, or *Add Shortcut*, and press the keys, such as ⌥⇧C or ⌃⌘F5. A shortcut needs ⌘, ⌃ or ⌥. Press Esc to stop recording, or Delete to clear the shortcut. A shortcut belongs to one app at a time: if another app has it already, or macOS refuses it, the page says so under the app, and the app keeps its old shortcut.
+**Record the keys you want.** On Portal's page in the Prism window, click an app's shortcut, or *Add Shortcut*, and press the keys, such as ⌥⇧C or ⌃⌘F5. A shortcut needs ⌘, ⌃ or ⌥. Press Esc to stop recording, or Delete to clear the shortcut. A shortcut belongs to one app at a time: if another app has it already, or macOS refuses it, the page says so under the app, and the app keeps its old shortcut.
 
-**Go to an app from the panel, too.** Portkey's panel lists every app with its shortcut. Click one to do what its shortcut does.
+**Go to an app from the panel, too.** Portal's panel lists every app with its shortcut. Click one to do what its shortcut does.
 
-**Add apps from anywhere.** *Add App…* at the end of the list shows the apps that are open and the apps in the Dock, and *Other…* picks any app in Applications. Hover over an app to remove it. A new app has no shortcut until you record one. Portkey has no menu bar icon by default, and its shortcuts work without one. To give it an icon, turn on *Show in the menu bar*.
+**Add apps from anywhere.** *Add App…* at the end of the list shows the apps that are open and the apps in the Dock, and *Other…* picks any app in Applications. Hover over an app to remove it. A new app has no shortcut until you record one. Portal has no menu bar icon by default, and its shortcuts work without one. To give it an icon, turn on *Show in the menu bar*.
 
-**A shortcut stays on its key.** Portkey remembers the key you pressed, not the letter on it. If you switch to another keyboard layout later, the shortcut stays on the same key and keeps the name it had when you recorded it.
+**A shortcut stays on its key.** Portal remembers the key you pressed, not the letter on it. If you switch to another keyboard layout later, the shortcut stays on the same key and keeps the name it had when you recorded it.
 
-**No permission needed.** Portkey uses the system's hot key API, `RegisterEventHotKey`, so it needs no Accessibility permission. Recording reads only the keys you type into the Prism window.
+**No permission needed.** Portal uses the system's hot key API, `RegisterEventHotKey`, so it needs no Accessibility permission. Recording reads only the keys you type into the Prism window.
 
-### Pensieve
+### Recall
 
 <p align="center">
-  <img src="docs/images/pensieve.png" width="480" alt="The Pensieve window: a search field with the filter All at its right end, then six items, the first one selected with a Return keycap: the color #F05138 with its swatch, a zip file with its icon, a 1280 × 720 picture with a thumbnail, a line of text, a link and a 600 × 800 picture, and at the bottom the keys for copy and remove">
+  <img src="docs/images/recall.png" width="480" alt="The Recall window: a search field with the filter All at its right end, then six items, the first one selected with a Return keycap: the color #F05138 with its swatch, a zip file with its icon, a 1280 × 720 picture with a thumbnail, a line of text, a link and a 600 × 800 picture, and at the bottom the keys for copy and remove">
 </p>
 
-**What you copied, in one list.** Pensieve keeps the last 200 things you copied: text, pictures, files and colors. If you copy the same thing again, it moves to the top instead of showing up twice. *Keep* on Pensieve's page sets how many it keeps, from 50 to 1000; a lower number deletes the oldest items at once.
+**What you copied, in one list.** Recall keeps the last 200 things you copied: text, pictures, files and colors. If you copy the same thing again, it moves to the top instead of showing up twice. *Keep* on Recall's page sets how many it keeps, from 50 to 1000; a lower number deletes the oldest items at once.
 
-**Old items go on their own.** An item is deleted a month after you last copied it, or picked it from the list. *Clear after* on Pensieve's page makes that a day, a week or three months, or never. Pensieve checks when it starts and every hour.
+**Old items go on their own.** An item is deleted a month after you last copied it, or picked it from the list. *Clear after* on Recall's page makes that a day, a week or three months, or never. Recall checks when it starts and every hour.
 
-**Open it from any app.** Press ⇧⌘V, or click *Search* in Pensieve's panel. The list opens in the middle of the screen with the pointer, and the app you were in stays in front. Type to search text, file names and colors. The filter at the right of the search field shows all items, or only text, links, pictures or files; Tab and ⇧Tab go through the filters, and the list starts at All each time it opens. Text includes colors and links. Press ↑ and ↓ to pick an item and Return to put it back on the clipboard, then press ⌘V to paste it. Pensieve never pastes for you. Press ⌘⌫ to remove an item, Esc to close the list, and ⌘, to open Pensieve's page in the Prism window.
+**Open it from any app.** Press ⇧⌘V, or click *Search* in Recall's panel. The list opens in the middle of the screen with the pointer, and the app you were in stays in front. Type to search text, file names and colors. The filter at the right of the search field shows all items, or only text, links, pictures or files; Tab and ⇧Tab go through the filters, and the list starts at All each time it opens. Text includes colors and links. Press ↑ and ↓ to pick an item and Return to put it back on the clipboard, then press ⌘V to paste it. Recall never pastes for you. Press ⌘⌫ to remove an item, Esc to close the list, and ⌘, to open Recall's page in the Prism window.
 
 **See a picture up close.** When a picture is selected, a larger copy of it, with its size in pixels, appears next to the list. In the panel, rest the pointer on a picture for a moment.
 
-**Or pick from the panel.** Pensieve's panel shows the latest 10 items. Click one to put it back on the clipboard; the panel says *Copied* and closes.
+**Or pick from the panel.** Recall's panel shows the latest 10 items. Click one to put it back on the clipboard; the panel says *Copied* and closes.
 
-**Pick your own shortcut.** On Pensieve's page in the Prism window, click the keys next to *Shortcut* and press new ones, as on Portkey's page. A shortcut needs ⌘, ⌃ or ⌥. Press Delete while recording to clear it; then the history opens only from the panel.
+**Pick your own shortcut.** On Recall's page in the Prism window, click the keys next to *Shortcut* and press new ones, as on Portal's page. A shortcut needs ⌘, ⌃ or ⌥. Press Delete while recording to clear it; then the history opens only from the panel.
 
-**What it keeps, and what it leaves out.** Pensieve keeps plain text, rich text, HTML, PNG and TIFF pictures, files and colors, and puts all of them back, so a paste keeps its formatting. It leaves out what an app marks as private, such as a password from a password manager, and what an app puts on the clipboard only for a moment or on its own. It also leaves out anything over 20 MB. While *Pause recording* is on, on Pensieve's page, it keeps nothing, and the panel offers *Resume*.
+**What it keeps, and what it leaves out.** Recall keeps plain text, rich text, HTML, PNG and TIFF pictures, files and colors, and puts all of them back, so a paste keeps its formatting. It leaves out what an app marks as private, such as a password from a password manager, and what an app puts on the clipboard only for a moment or on its own. It also leaves out anything over 20 MB. While *Pause recording* is on, on Recall's page, it keeps nothing, and the panel offers *Resume*.
 
-**Apps it does not listen to.** Under *Don't record from* on Pensieve's page, list the apps whose copies Pensieve should skip. It goes by the app in front when something is copied. Passwords and Keychain Access are on the list until you change it; add apps from the ones that are open, the ones in the Dock, or any other, as on Portkey's page.
+**Apps it does not listen to.** Under *Don't record from* on Recall's page, list the apps whose copies Recall should skip. It goes by the app in front when something is copied. Passwords and Keychain Access are on the list until you change it; add apps from the ones that are open, the ones in the Dock, or any other, as on Portal's page.
 
-**Your history stays on this Mac.** Pensieve saves it in `~/Library/Application Support/Prism/Pensieve/`, a folder that only your user can open. The files are not encrypted. *Clear…* next to *Clear history* on Pensieve's page deletes them all.
+**Your history stays on this Mac.** Recall saves it in `~/Library/Application Support/Prism/Recall/`, a folder that only your user can open. The files are not encrypted. *Clear…* next to *Clear history* on Recall's page deletes them all.
 
-**No permission needed.** Any app can read the clipboard, and the shortcut uses `RegisterEventHotKey`, as Portkey's do. Pensieve never types or pastes for you, so it needs no Accessibility permission.
+**No permission needed.** Any app can read the clipboard, and the shortcut uses `RegisterEventHotKey`, as Portal's do. Recall never types or pastes for you, so it needs no Accessibility permission.
 
 ## Menu bar and panels
 
-<img src="docs/images/status.png" width="658" alt="Menu bar icons on a light, a dark and a blue menu bar, from left to right: Lumos while the Mac may sleep, Lumos keeping it awake, Lumos counting down 25 minutes, then the Vitals icons for CPU, memory, disk and battery">
+<img src="docs/images/status.png" width="658" alt="Menu bar icons on a light, a dark and a blue menu bar, from left to right: Lumen while the Mac may sleep, Lumen keeping it awake, Lumen counting down 25 minutes, then the Vitals icons for CPU, memory, disk and battery">
 
-Every icon is an SF Symbol template with an optional number in monospaced digits, so the menu bar tints it like the system's own icons. Lumos shows a wand, `wand.and.stars`: a bare wand while the Mac may sleep, and the wand with its stars while it is kept awake. Each Vitals icon shows the symbol of its reading: `cpu`, `memorychip`, `internaldrive`, or a battery that empties with the charge.
+Every icon is a template image with an optional number in monospaced digits, so the menu bar tints it like the system's own icons. Lumen shows a light bulb, `lightbulb.max`: an unlit bulb while the Mac may sleep, and the bulb with its rays while it is kept awake. Each Vitals icon shows the symbol of its reading: `cpu`, `memorychip`, `internaldrive`, or a battery that empties with the charge.
 
-Prism has no icon of its own. A tool's icon appears when its *Show in the menu bar* switch is on. When no tool is in the menu bar, a small Prism icon (`triangle`) appears instead, so the Prism window stays reachable.
+Prism has no icon of its own. A tool's icon appears when its *Show in the menu bar* switch is on. When no tool is in the menu bar, a small Prism mark appears instead, so the Prism window stays reachable.
 
 <p align="center">
-  <img src="docs/images/popover-portkey.png" width="320" alt="Portkey's panel: Safari, Mail and Notes with their shortcuts as keycaps, and Terminal with No shortcut">
-  <img src="docs/images/popover-pensieve.png" width="320" alt="Pensieve's panel: a Search row with the ⇧⌘V keycaps, then six items: a color, a zip file, a picture, a line of text, a link and another picture">
+  <img src="docs/images/popover-portal.png" width="320" alt="Portal's panel: Safari, Mail and Notes with their shortcuts as keycaps, and Terminal with No shortcut">
+  <img src="docs/images/popover-recall.png" width="320" alt="Recall's panel: a Search row with the ⇧⌘V keycaps, then six items: a color, a zip file, a picture, a line of text, a link and another picture">
 </p>
 
 - **Click a tool's icon** to open its panel, with that tool alone. The tool's name and a gear sit at the bottom; the gear, or ⌘, while the panel is open, opens the tool's page in the Prism window.
@@ -114,7 +114,7 @@ Prism has no icon of its own. A tool's icon appears when its *Show in the menu b
 
 A panel closes when you click anywhere else, and it does not take focus, so a click on it does not interrupt your typing.
 
-The Prism window is the whole toolbox. The list on the left has every tool, each with what it is doing now, and *General* at the bottom. A tool's page starts with its switch, the only place that turns the tool on or off. A tool that is turned off stops all its work and keeps its settings. Below the switch come the tool's controls, for Lumos and Vitals, then its settings, then a *Menu Bar* card with *Show in the menu bar* and the tool's own menu bar settings, such as which readings Vitals shows there. *General* has *Appearance*, which keeps Prism light or dark or lets it follow the system, *Open at login* and *Quit Prism*, then *About*: the version and its updates, and links to GitHub and the release notes. ⌘W closes the window.
+The Prism window is the whole toolbox. The list on the left has every tool, each with what it is doing now, and *General* at the bottom. A tool's page starts with its switch, the only place that turns the tool on or off. A tool that is turned off stops all its work and keeps its settings. Below the switch come the tool's controls, for Lumen and Vitals, then its settings, then a *Menu Bar* card with *Show in the menu bar* and the tool's own menu bar settings, such as which readings Vitals shows there. *General* has *Appearance*, which keeps Prism light or dark or lets it follow the system, *Open at login* and *Quit Prism*, then *About*: the version and its updates, and links to GitHub and the release notes. ⌘W closes the window.
 
 ## Install
 
@@ -138,18 +138,18 @@ A closed lid sleeps a Mac no matter what power assertions it holds. The only way
 
 So the first time you click *Lid closed*, Prism asks for an administrator password and installs one small helper:
 
-- `/Library/PrivilegedHelperTools/io.github.zchan0.prism.LumosLid.sh` turns `disablesleep` on while Prism holds a flag file open, and off otherwise.
-- `/Library/LaunchDaemons/io.github.zchan0.prism.LumosLid.plist` runs that script at boot, every minute, and whenever the flag changes.
+- `/Library/PrivilegedHelperTools/io.github.zchan0.prism.LumenLid.sh` turns `disablesleep` on while Prism holds a flag file open, and off otherwise.
+- `/Library/LaunchDaemons/io.github.zchan0.prism.LumenLid.plist` runs that script at boot, every minute, and whenever the flag changes.
 
 The helper does not look for Prism by name. It asks the kernel whether any process still holds the flag open, and the kernel closes the file however Prism exits, crash included. So a crashed Prism gets its normal sleep setting back within a minute.
 
 The app never runs as root. It asks for the password again only when a new version changes the helper. To uninstall the helper, run:
 
 ```sh
-sudo launchctl bootout system/io.github.zchan0.prism.LumosLid
-sudo rm -f /Library/PrivilegedHelperTools/io.github.zchan0.prism.LumosLid.sh \
-  /Library/LaunchDaemons/io.github.zchan0.prism.LumosLid.plist
-sudo rm -rf /var/tmp/io.github.zchan0.prism.LumosLid
+sudo launchctl bootout system/io.github.zchan0.prism.LumenLid
+sudo rm -f /Library/PrivilegedHelperTools/io.github.zchan0.prism.LumenLid.sh \
+  /Library/LaunchDaemons/io.github.zchan0.prism.LumenLid.plist
+sudo rm -rf /var/tmp/io.github.zchan0.prism.LumenLid
 sudo pmset -a disablesleep 0
 ```
 
@@ -168,11 +168,11 @@ Prism is a SwiftPM package. AppKit draws the status items, the panels and the wi
 
 | Module | What it holds |
 | --- | --- |
-| `PrismKit` | The shell's parts: the `Tool` protocol, status items, the floating panel and the panel beside a window, the menu bar glyph, the palette and every shared part (cards, rows, switches, segmented controls, buttons, menus, keycaps, tiles, lists of apps), global shortcuts and the field that records them, per-tool settings. |
-| `LumosTool` | The session engine and its power assertion, the lid helper, the battery guard, notifications. |
+| `PrismKit` | The shell's parts: the `Tool` protocol, status items, the floating panel and the panel beside a window, the menu bar glyph and Prism mark, the palette and every shared part (cards, rows, switches, segmented controls, buttons, menus, keycaps, tiles, lists of apps), global shortcuts and the field that records them, per-tool settings. |
+| `LumenTool` | The session engine and its power assertion, the lid helper, the battery guard, notifications. |
 | `VitalsTool` | The CPU, memory, disk and battery readings. |
-| `PortkeyTool` | The apps and their shortcuts, and the switch to an app: bring it to the front, open it, or hide it. |
-| `PensieveTool` | The clipboard history: what it keeps, the files it saves, and the history window. |
+| `PortalTool` | The apps and their shortcuts, and the switch to an app: bring it to the front, open it, or hide it. |
+| `RecallTool` | The clipboard history: what it keeps, the files it saves, and the history window. |
 | `Prism` | The app: it registers the tools and owns the menu bar items, the tools' panels and the Prism window. |
 
 A tool depends only on `PrismKit`, never on another tool. To add one, write a module with a type that conforms to `Tool`, and add one line to `AppDelegate.registrations()`.
@@ -181,18 +181,18 @@ Debug builds read a few environment variables, which is how `docs/images` is mad
 
 | Variable | What it does |
 | --- | --- |
-| `PRISM_CAPTURE=<dir>` | Screenshots each tool's panel (`popover-<tool>.png`), every page of the Prism window (`window-<tool>.png`, `window-general.png`), Lumos's panel and page with its battery note and an error (`popover-lumos-note.png`, `window-lumos-note.png`), the Pensieve window (`pensieve-window.png`), its filter menu open over the screen behind it (`pensieve-filter-menu.png`), the window with Images picked in that menu (`pensieve-window-images.png`) and the picture's preview (`pensieve-preview.png`) into the folder, then quits. The panels leave ⌘, to the app in front. Portkey shows sample apps instead of yours, and its shortcuts are off. Pensieve shows sample items instead of your history: it does not watch the clipboard, read or save the history, or set up its shortcut. |
-| `PRISM_STATUS_CAPTURE=<file>` | Draws every menu bar icon on a light, a dark and a blue menu bar, then quits. Pensieve does not watch the clipboard, and Portkey's shortcuts are off. |
-| `PRISM_CAPTURE_GENERAL=<file>` | Screenshots the Prism window on *General*, then quits. Lumos, Pensieve and Portkey leave your session, history and shortcuts alone, as with `PRISM_CAPTURE`. |
+| `PRISM_CAPTURE=<dir>` | Screenshots each tool's panel (`popover-<tool>.png`), every page of the Prism window (`window-<tool>.png`, `window-general.png`), Lumen's panel and page with its battery note and an error (`popover-lumen-note.png`, `window-lumen-note.png`), the Recall window (`recall-window.png`), its filter menu open over the screen behind it (`recall-filter-menu.png`), the window with Images picked in that menu (`recall-window-images.png`) and the picture's preview (`recall-preview.png`) into the folder, then quits. The panels leave ⌘, to the app in front. Portal shows sample apps instead of yours, and its shortcuts are off. Recall shows sample items instead of your history: it does not watch the clipboard, read or save the history, or set up its shortcut. |
+| `PRISM_STATUS_CAPTURE=<file>` | Draws every menu bar icon on a light, a dark and a blue menu bar, then quits. Recall does not watch the clipboard, and Portal's shortcuts are off. |
+| `PRISM_CAPTURE_GENERAL=<file>` | Screenshots the Prism window on *General*, then quits. Lumen, Recall and Portal leave your session, history and shortcuts alone, as with `PRISM_CAPTURE`. |
 | `PRISM_SHOW_WHATS_NEW=1` | With `PRISM_CAPTURE_GENERAL`, opens *What's new* and screenshots the screen around the window instead. |
-| `PRISM_START_LUMOS=1` or `lid` | Starts a 30 minute Lumos session at launch. `lid` also keeps the Mac awake with the lid closed, if the helper this build carries is installed; it never asks for a password. |
+| `PRISM_START_LUMEN=1` or `lid` | Starts a 30 minute Lumen session at launch. `lid` also keeps the Mac awake with the lid closed, if the helper this build carries is installed; it never asks for a password. |
 | `PRISM_UPDATE=1` | Lets a debug build update itself: it checks at launch, then on the schedule. |
 | `PRISM_UPDATE_FEED=<url>` | Reads the latest release from this URL instead of GitHub, such as a local `latest.json` with the same fields. |
-| `PRISM_UPDATE_INSTALL_NOW=<seconds>` | Installs a downloaded update that many seconds after launch at the earliest, as *Install and Relaunch* does, even while Lumos keeps the Mac awake. |
+| `PRISM_UPDATE_INSTALL_NOW=<seconds>` | Installs a downloaded update that many seconds after launch at the earliest, as *Install and Relaunch* does, even while Lumen keeps the Mac awake. |
 | `PRISM_UPDATE_PHASE=<name>` | Shows a made-up update state on *General*, without checking, downloading or saving anything: `idle`, `never`, `unchecked`, `checking`, `available`, `downloading`, `ready`, `readyBlocked`, `readyManual`, `installing`, `updated`, `checkFailed`, `downloadFailed`, `verifyFailed`, `installFailed`, `cannotInstall` or `unavailable`. |
 | `PRISM_APPEARANCE=light` or `dark` | Forces the appearance, over the one picked on *General*. |
 | `PRISM_DUMP=1` | Prints each tool's summary, then quits. |
-| `PRISM_PORTKEY_SWITCH=<bundle id>` | Switches to that app 3 seconds after launch, as a Portkey shortcut does. |
+| `PRISM_PORTAL_SWITCH=<bundle id>` | Switches to that app 3 seconds after launch, as a Portal shortcut does. |
 
 ### Releasing
 
