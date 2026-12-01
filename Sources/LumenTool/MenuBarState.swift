@@ -1,6 +1,6 @@
 import Foundation
 
-/// What the menu bar shows: whether the Mac is kept awake, and the countdown when the person asked for it.
+/// What the menu bar shows: the icon style, awake state and optional countdown.
 struct MenuBarState: Equatable, Sendable {
     enum Mode: Equatable, Sendable {
         /// The Mac may sleep.
@@ -13,10 +13,16 @@ struct MenuBarState: Equatable, Sendable {
 
     var mode: Mode
     var showsTime: Bool
+    var iconStyle: LumenIcon = .horizon
 
-    var symbolName: String { "lightbulb.max" }
+    var symbolName: String {
+        switch iconStyle {
+        case .horizon: isLit ? "sun.horizon.fill" : "sun.horizon"
+        case .lamp: isLit ? "lamp.desk.fill" : "lamp.desk"
+        }
+    }
 
-    /// The bulb shows its rays only while the Mac is kept awake.
+    /// The glyph shows rays while the Mac is kept awake.
     var isLit: Bool {
         mode != .asleep
     }

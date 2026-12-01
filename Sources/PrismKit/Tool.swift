@@ -17,8 +17,8 @@ public protocol Tool: AnyObject {
     /// What the tool does, in one sentence, under its name at the top of its page.
     var tagline: String { get }
     var symbolName: String { get }
-    /// Draws only the symbol's primary layer, such as Lumen's bulb without its rays while the Mac may sleep.
-    var symbolPrimaryLayerOnly: Bool { get }
+    /// Optional custom glyph drawn inside `ToolTile` in place of `symbolName`, tinted with `color`.
+    func tileGlyph(size: ToolTile.Size, color: Color) -> AnyView?
     /// The color of the tool's tile, while the tool is on.
     var tint: ToolTint { get }
     /// What the tool is doing now, short enough for one line in the Prism window's list, such as "29 min left".
@@ -56,7 +56,7 @@ public protocol Tool: AnyObject {
 }
 
 public extension Tool {
-    var symbolPrimaryLayerOnly: Bool { false }
+    func tileGlyph(size: ToolTile.Size, color: Color) -> AnyView? { nil }
     var tint: ToolTint { Palette.neutral }
     var showsControlsInWindow: Bool { true }
     var blocksRelaunch: Bool { false }
@@ -106,6 +106,12 @@ public struct RelaunchHold: Sendable, Equatable {
 @MainActor
 public enum ToolPageRoute {
     public static var open: (ToolID) -> Void = { _ in }
+}
+
+/// How a tool asks the shell to refresh menu bar icons right away, instead of waiting for the next 1-second tick.
+@MainActor
+public enum ToolStatusRoute {
+    public static var needsSync: () -> Void = {}
 }
 
 /// Rows for the Prism window's Menu Bar card. The shell draws the line above them; the rows draw the lines between

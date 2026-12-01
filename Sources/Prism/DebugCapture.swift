@@ -1,5 +1,6 @@
 #if DEBUG
 import AppKit
+import LumenTool
 import PrismKit
 import VitalsTool
 
@@ -44,12 +45,12 @@ enum DebugCapture {
         return capture.terminationStatus == 0
     }
 
-    /// Every menu bar icon state, one 94x26 point cell each, on a light, a dark and a tinted menu bar, at 4x.
+    /// Sample menu bar icons in 94x26 point cells on a light, dark and tinted menu bar, at 4x.
     static func statusIcons(to path: String) -> Bool {
         let icons: [NSImage] = [
-            MenuBarGlyph.image(symbol: "lightbulb.max", primaryLayerOnly: true, text: nil, accessibilityDescription: ""),
-            MenuBarGlyph.image(symbol: "lightbulb.max", text: nil, accessibilityDescription: ""),
-            MenuBarGlyph.image(symbol: "lightbulb.max", text: "25m", accessibilityDescription: ""),
+            LumenTool.statusIconImage(icon: .horizon, isLit: false, text: nil),
+            LumenTool.statusIconImage(icon: .horizon, isLit: true, text: nil),
+            LumenTool.statusIconImage(icon: .horizon, isLit: true, text: "25m"),
             MenuBarGlyph.image(symbol: "cpu", text: CPUReading(user: 0.18, system: 0.05).reading.menuBarText, accessibilityDescription: ""),
             MenuBarGlyph.image(symbol: Reading(kind: .memory, value: "", detail: "", fraction: 0).symbolName, text: "9.8 GB", accessibilityDescription: ""),
             MenuBarGlyph.image(symbol: Reading(kind: .disk, value: "", detail: "", fraction: 0).symbolName, text: "119 GB", accessibilityDescription: ""),

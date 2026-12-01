@@ -98,7 +98,7 @@ Prism holds a few small, focused tools. You can turn each tool on or off, and gi
 
 <img src="docs/images/status.png" width="658" alt="Menu bar icons on a light, a dark and a blue menu bar, from left to right: Lumen while the Mac may sleep, Lumen keeping it awake, Lumen counting down 25 minutes, then the Vitals icons for CPU, memory, disk and battery">
 
-Every icon is a template image with an optional number in monospaced digits, so the menu bar tints it like the system's own icons. Lumen shows a light bulb, `lightbulb.max`: an unlit bulb while the Mac may sleep, and the bulb with its rays while it is kept awake. Each Vitals icon shows the symbol of its reading: `cpu`, `memorychip`, `internaldrive`, or a battery that empties with the charge.
+Every icon is a template image with an optional number in monospaced digits, so the menu bar tints it like the system's own icons. Lumen's custom Horizon icon shows a crescent moon over the horizon while the Mac may sleep and a rising sun with rays while Lumen keeps it awake. Horizon is the default. Choose the Nordic Desk Lamp style under **Icon** in Lumen's **Menu Bar** settings to change the icon in both the menu bar and the Prism window. Each Vitals icon shows the symbol of its reading: `cpu`, `memorychip`, `internaldrive`, or a battery that empties with the charge.
 
 Prism has no icon of its own. A tool's icon appears when its *Show in the menu bar* switch is on. When no tool is in the menu bar, a small Prism mark appears instead, so the Prism window stays reachable.
 

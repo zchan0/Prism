@@ -171,7 +171,7 @@ public struct LevelBar: View {
     }
 }
 
-/// A tool's symbol on a rounded square of its color.
+/// A tool's glyph on a rounded square of its color.
 public struct ToolTile: View {
     public enum Size {
         /// The Prism window's list.
@@ -180,7 +180,7 @@ public struct ToolTile: View {
         /// The top of a page in the Prism window.
         case large
 
-        var side: CGFloat {
+        public var side: CGFloat {
             switch self {
             case .small: 26
             case .regular: 30
@@ -199,35 +199,53 @@ public struct ToolTile: View {
         var symbolSize: CGFloat { self == .large ? 17 : 13 }
     }
 
-    private let symbol: String
-    private let primaryLayerOnly: Bool
+    private enum Source {
+        case symbol(String)
+        case tool(Tool)
+    }
+
+    private let source: Source
     private let tint: ToolTint
     private let size: Size
 
-    public init(symbol: String, primaryLayerOnly: Bool = false, tint: ToolTint, size: Size = .regular) {
-        self.symbol = symbol
-        self.primaryLayerOnly = primaryLayerOnly
+    public init(symbol: String, tint: ToolTint, size: Size = .regular) {
+        source = .symbol(symbol)
         self.tint = tint
         self.size = size
     }
 
     /// In the tool's color while it is on, and grey while it is off.
     public init(_ tool: Tool, isOn: Bool, size: Size = .regular) {
-        self.init(
-            symbol: tool.symbolName,
-            primaryLayerOnly: tool.symbolPrimaryLayerOnly,
-            tint: isOn ? tool.tint : Palette.neutral,
-            size: size
-        )
+        source = .tool(tool)
+        tint = isOn ? tool.tint : Palette.neutral
+        self.size = size
     }
 
     public var body: some View {
-        Image(systemName: symbol)
-            .font(.system(size: size.symbolSize, weight: .medium))
-            .symbolPrimaryLayerOnly(primaryLayerOnly, color: Color(nsColor: tint.glyph))
+        glyph(color: Color(nsColor: tint.glyph))
             .frame(width: size.side, height: size.side)
             .background(RoundedRectangle(cornerRadius: size.radius, style: .continuous).fill(Color(nsColor: tint.fill)))
             .accessibilityHidden(true)
+    }
+
+    @ViewBuilder private func glyph(color: Color) -> some View {
+        switch source {
+        case .symbol(let name):
+            symbol(name, color: color)
+        case .tool(let tool):
+            if let glyph = tool.tileGlyph(size: size, color: color) {
+                glyph
+            } else {
+                symbol(tool.symbolName, color: color)
+            }
+        }
+    }
+
+    private func symbol(_ name: String, color: Color) -> some View {
+        Image(systemName: name)
+            .font(.system(size: size.symbolSize, weight: .medium))
+            .symbolRenderingMode(.palette)
+            .foregroundStyle(color, color)
     }
 }
 

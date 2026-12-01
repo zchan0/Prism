@@ -16,4 +16,21 @@ struct PreferencesTests {
         Preferences(defaults: defaults).lastLength = .oneHour
         #expect(Preferences(defaults: defaults).lastLength == .oneHour)
     }
+
+    @Test func newInstallUsesHorizon() {
+        #expect(Preferences(defaults: MemoryDefaults()).iconStyle == .horizon)
+    }
+
+    @Test func aPickedIconSurvivesARelaunch() {
+        let defaults = MemoryDefaults()
+        Preferences(defaults: defaults).iconStyle = .lamp
+        #expect(defaults.string(forKey: "tools.lumen.iconStyle") == "lamp")
+        #expect(Preferences(defaults: defaults).iconStyle == .lamp)
+    }
+
+    @Test func anUnknownIconFallsBackToHorizon() {
+        let defaults = MemoryDefaults()
+        defaults.set("unknown", forKey: "tools.lumen.iconStyle")
+        #expect(Preferences(defaults: defaults).iconStyle == .horizon)
+    }
 }

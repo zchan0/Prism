@@ -23,6 +23,7 @@ final class AppModel {
     #endif
 
     var onStopCompleted: (@MainActor (StopReason) -> Void)?
+    @ObservationIgnored var onMenuBarStateChange: (@MainActor () -> Void)?
 
     /// Set by `prepareForRelaunch()`: the session goes on in the next process, so quitting leaves it alone.
     @ObservationIgnored private(set) var isHandingOff = false
@@ -51,6 +52,7 @@ final class AppModel {
         self.notifier = notifier
         self.defaults = defaults
         self.clock = clock
+        preferences.onChange = { [weak self] in self?.onMenuBarStateChange?() }
         engine.onEvent = { [weak self] event in self?.handle(event) }
         battery.onChange = { [weak self] snapshot in self?.batteryChanged(snapshot) }
     }
@@ -67,7 +69,7 @@ final class AppModel {
         } else {
             mode = .forever
         }
-        return MenuBarState(mode: mode, showsTime: preferences.showsTimeInMenuBar)
+        return MenuBarState(mode: mode, showsTime: preferences.showsTimeInMenuBar, iconStyle: preferences.iconStyle)
     }
 
     func launch() {
@@ -222,6 +224,7 @@ final class AppModel {
                 await lid.repairIfNeeded()
             }
         }
+        onMenuBarStateChange?()
         return true
     }
 
@@ -238,11 +241,13 @@ final class AppModel {
         case .started:
             lastStop = nil
             lastError = nil
+            onMenuBarStateChange?()
         case .stopped(let reason, _):
             lastStop = reason
             // The session is over, so the lid override is over too; the switch would otherwise claim a state
             // that nothing is enforcing.
             preferences.keepsAwakeWithLidClosed = false
+            onMenuBarStateChange?()
             Task { [weak self] in
                 guard let self, lid.isSystemSleepDisabled else { return }
                 _ = await lid.setEnabled(false)

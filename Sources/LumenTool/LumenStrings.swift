@@ -60,6 +60,15 @@ public enum LumenStrings {
     public static let notifiesWhenTimerEnds = String(localized: "Tell me when a session ends")
     public static let notifiesWhenBatteryLow = String(localized: "Tell me when the battery stops it")
     public static let menuBarTime = String(localized: "Show the time left")
+    public static let menuBarIcon = String(localized: "Icon")
+    public static let iconHorizon = String(localized: "Horizon")
+    public static let iconLamp = String(localized: "Desk Lamp")
+    public static func iconName(_ icon: LumenIcon) -> String {
+        switch icon {
+        case .horizon: iconHorizon
+        case .lamp: iconLamp
+        }
+    }
     public static let notificationTimerTitle = String(localized: "Awake time is up")
     public static let notificationTimerBody = String(localized: "Prism let your Mac sleep again.")
     public static let notificationBatteryTitle = String(localized: "Battery is low")

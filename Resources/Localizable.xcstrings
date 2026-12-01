@@ -671,6 +671,16 @@
         }
       }
     },
+    "Desk Lamp" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "暖灯"
+          }
+        }
+      }
+    },
     "Development builds don't check for updates" : {
       "localizations" : {
         "zh-Hans" : {
@@ -821,12 +831,32 @@
         }
       }
     },
+    "Horizon" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "破晓"
+          }
+        }
+      }
+    },
     "How long" : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "时长"
+          }
+        }
+      }
+    },
+    "Icon" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "图标"
           }
         }
       }

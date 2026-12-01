@@ -8,17 +8,24 @@ import SwiftUI
 public final class LumenTool: Tool {
     public static let id = ToolID("lumen")
 
-    private let model = AppModel()
+    private let model: AppModel
     private let ticker = Ticker()
     private let glyph = MenuBarGlyph.Cache()
+    private let transition: LumenIconTransition
+    private var animationTimer: Timer?
     private var started = false
 
-    public init() {}
+    public init() {
+        let model = AppModel()
+        let state = model.menuBarState
+        self.model = model
+        transition = LumenIconTransition(icon: state.iconStyle, isLit: state.isLit)
+        model.onMenuBarStateChange = { [weak self] in self?.syncIconTransition() }
+    }
 
     public var title: String { "Lumen" }
     public var tagline: String { LumenStrings.tagline }
     public var symbolName: String { model.menuBarState.symbolName }
-    public var symbolPrimaryLayerOnly: Bool { !model.menuBarState.isLit }
     public var tint: ToolTint { Palette.lumen }
     public var blocksRelaunch: Bool { model.isAwake }
 
@@ -42,6 +49,7 @@ public final class LumenTool: Tool {
     public func stop() {
         guard started else { return }
         started = false
+        stopAnimation()
         ticker.stop()
         model.tearDown()
     }
@@ -54,14 +62,88 @@ public final class LumenTool: Tool {
         model.relaunchCancelled()
     }
 
+    public func tileGlyph(size: ToolTile.Size, color: Color) -> AnyView? {
+        AnyView(LumenTileGlyphView(model: model, size: size, color: color))
+    }
+
     public func statusIcons() -> [StatusIcon] {
         let state = model.menuBarState
-        return [StatusIcon(id: "lamp", image: glyph.image(
-            symbol: state.symbolName,
-            primaryLayerOnly: !state.isLit,
-            text: state.timeText,
-            accessibilityDescription: "\(title): \(state.accessibilityText)"
-        ))]
+        let description = "\(title): \(state.accessibilityText)"
+        let image: NSImage
+        if !transition.isAnimating {
+            image = glyph.image(
+                key: "\(state.iconStyle.rawValue)|\(state.isLit)",
+                iconWidth: state.iconStyle.menuBarWidth,
+                text: state.timeText,
+                accessibilityDescription: description,
+                draw: LumenGlyph.menuBarDrawing(icon: state.iconStyle, isLit: state.isLit)
+            )
+        } else if let from = transition.previousIcon {
+            image = MenuBarGlyph.image(
+                iconWidth: transition.currentIcon.menuBarWidth,
+                text: state.timeText,
+                accessibilityDescription: description,
+                draw: LumenGlyph.menuBarCrossfadeDrawing(
+                    from: from, to: transition.currentIcon,
+                    litProgress: transition.litProgress, styleProgress: transition.styleProgress
+                )
+            )
+        } else {
+            image = LumenGlyph.menuBarImage(
+                icon: transition.currentIcon, litProgress: transition.litProgress,
+                text: state.timeText, accessibilityDescription: description
+            )
+        }
+        return [StatusIcon(id: "lamp", image: image)]
+    }
+
+    private func syncIconTransition() {
+        let state = model.menuBarState
+        transition.update(
+            icon: state.iconStyle, isLit: state.isLit,
+            at: ProcessInfo.processInfo.systemUptime,
+            reduceMotion: !started || NSWorkspace.shared.accessibilityDisplayShouldReduceMotion
+        )
+        if transition.isAnimating {
+            if animationTimer == nil {
+                let timer = Timer(timeInterval: 1.0 / 60.0, repeats: true) { [weak self] timer in
+                    guard let self else {
+                        timer.invalidate()
+                        return
+                    }
+                    MainActor.assumeIsolated { self.animationTick() }
+                }
+                RunLoop.main.add(timer, forMode: .common)
+                animationTimer = timer
+            }
+        } else {
+            stopAnimation()
+        }
+        ToolStatusRoute.needsSync()
+    }
+
+    private func animationTick() {
+        if NSWorkspace.shared.accessibilityDisplayShouldReduceMotion {
+            syncIconTransition()
+            return
+        }
+        transition.advance(to: ProcessInfo.processInfo.systemUptime)
+        if !transition.isAnimating { stopAnimation() }
+        ToolStatusRoute.needsSync()
+    }
+
+    private func stopAnimation() {
+        animationTimer?.invalidate()
+        animationTimer = nil
+    }
+
+    public static func statusIconImage(
+        icon: LumenIcon,
+        isLit: Bool,
+        text: String?,
+        accessibilityDescription: String = ""
+    ) -> NSImage {
+        LumenGlyph.menuBarImage(icon: icon, isLit: isLit, text: text, accessibilityDescription: accessibilityDescription)
     }
 
     public func controlsView() -> AnyView {

@@ -127,6 +127,10 @@ final class ToolboxApp {
         ToolPageRoute.open = { [weak self] id in
             self?.openWindow(.tool(id))
         }
+        ToolStatusRoute.needsSync = { [weak self] in
+            guard let self else { return }
+            statusItems.sync(with: registrations)
+        }
         prismWindow.onSetEnabled = { [weak self] id, isOn in
             self?.setToolEnabled(id, isOn)
         }
