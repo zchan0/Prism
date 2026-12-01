@@ -2,6 +2,17 @@
 
 All notable changes to Prism are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.5.1] - 2026-12-01
+
+- Replaced Lumen's light bulb with two original, pixel-centered vector icons that sit level with neighbouring menu bar
+  icons and keep a fixed width across states: **Horizon** (default — a crescent moon over the horizon while the Mac may
+  sleep, rising into a sunlit dawn while kept awake) and **Desk Lamp** (a minimalist Nordic arc lamp that illuminates
+  and casts warm downward rays while awake).
+- Added an **Icon** dropdown menu with mini vector previews in Lumen's *Menu Bar* settings card to switch between
+  *Horizon* and *Desk Lamp* across both the menu bar and the Prism window.
+- Added smooth, reversible transition animations when Lumen turns on or off or switches icon style in both the menu bar
+  and the Prism window, with immediate click response, zero idle CPU usage, and full *Reduce Motion* support.
+
 ## [0.5.0] - 2026-11-28
 
 - A new original App Icon and unified brand mark: one primary spine and four parallel refracted glass bars matching the
@@ -103,7 +114,8 @@ First version. It runs on macOS 14 or later, on Apple silicon and Intel.
   system's own.
 - English and Chinese.
 
-[Unreleased]: https://github.com/zchan0/Prism/compare/v0.5.0...HEAD
+[Unreleased]: https://github.com/zchan0/Prism/compare/v0.5.1...HEAD
+[0.5.1]: https://github.com/zchan0/Prism/releases/tag/v0.5.1
 [0.5.0]: https://github.com/zchan0/Prism/releases/tag/v0.5.0
 [0.4.0]: https://github.com/zchan0/Prism/releases/tag/v0.4.0
 [0.3.0]: https://github.com/zchan0/Prism/releases/tag/v0.3.0
